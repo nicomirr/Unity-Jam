@@ -4,25 +4,7 @@ namespace Game.Objects
 {
     public class Pickable : MonoBehaviour
     {
-        [Header("Movement")]
-        [Tooltip("Que tan rápido/fuerte se mueve el objeto")]
-        [SerializeField] private float _holdStrength = 35f;
-
-        [Tooltip("Disminuye/amortigua el efecto rebote causado por _holdStrength")]
-        [SerializeField] private float _holdDamping = 10f;
-
-        [Tooltip("Limita la aceleración causada por _holdStrength")]
-        [SerializeField] private float _maxHoldAcceleration = 50f;
-
-        [Header("Rotation")]
-        [Tooltip("Que tan rápido/fuerte rota el objeto")]
-        [SerializeField] private float _rotationStrength = 25f;
-
-        [Tooltip("Disminuye/amortigua el efecto rebote causado por _rotationStrength")]
-        [SerializeField] private float _rotationDamping = 8f;
-
-        [Tooltip("Limita la aceleración causada por _rotationStrength")]
-        [SerializeField] private float _maxAngularAcceleration = 30f;
+        [SerializeField] private PickableSettings _pickableSettings;
 
         private Rigidbody _rb;
 
@@ -48,10 +30,10 @@ namespace Game.Objects
         {
             Vector3 positionDifference = _holdPoint.position - _rb.position;
 
-            Vector3 acceleration = positionDifference * _holdStrength
-                - _rb.linearVelocity * _holdDamping;
+            Vector3 acceleration = positionDifference * _pickableSettings.HoldStrength
+                - _rb.linearVelocity * _pickableSettings.HoldDamping;
 
-            acceleration = Vector3.ClampMagnitude(acceleration, _maxHoldAcceleration);
+            acceleration = Vector3.ClampMagnitude(acceleration, _pickableSettings.MaxHoldAcceleration);
 
             _rb.AddForce(acceleration, ForceMode.Acceleration);
         }
@@ -68,10 +50,10 @@ namespace Game.Objects
             if (axis.sqrMagnitude == 0f)
                 return;
 
-            Vector3 angularAcceleration = axis.normalized * angle * Mathf.Deg2Rad * _rotationStrength
-                - _rb.angularVelocity * _rotationDamping;
+            Vector3 angularAcceleration = axis.normalized * angle * Mathf.Deg2Rad * _pickableSettings.RotationStrength
+                - _rb.angularVelocity * _pickableSettings.RotationDamping;
 
-            angularAcceleration = Vector3.ClampMagnitude(angularAcceleration, _maxAngularAcceleration);
+            angularAcceleration = Vector3.ClampMagnitude(angularAcceleration, _pickableSettings.MaxAngularAcceleration);
 
             _rb.AddTorque(angularAcceleration, ForceMode.Acceleration);
         }
