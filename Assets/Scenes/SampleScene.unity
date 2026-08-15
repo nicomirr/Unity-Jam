@@ -569,7 +569,7 @@ Rigidbody:
   m_GameObject: {fileID: 1737167667}
   serializedVersion: 5
   m_Mass: 1
-  m_LinearDamping: 10
+  m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -586,7 +586,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
 --- !u!1001 &745590410335766169
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -598,6 +598,10 @@ PrefabInstance:
     - target: {fileID: 3321163286611036264, guid: 2a187c59a3231114cb280faf75c4040e, type: 3}
       propertyPath: m_Name
       value: PushableBox
+      objectReference: {fileID: 0}
+    - target: {fileID: 5113619981133843769, guid: 2a187c59a3231114cb280faf75c4040e, type: 3}
+      propertyPath: m_Interpolate
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5113619981133843769, guid: 2a187c59a3231114cb280faf75c4040e, type: 3}
       propertyPath: m_CollisionDetection
@@ -722,7 +726,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6941464615918158021, guid: bac8f1a5e4d0db4498d0d0350ac7916b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.711
+      value: 1.149
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -737,6 +741,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 152728112543393551, guid: 59e85b5bbbd2d1b4ca98e56c7146692d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.66635984
+      objectReference: {fileID: 0}
+    - target: {fileID: 152728112543393551, guid: 59e85b5bbbd2d1b4ca98e56c7146692d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.0092
+      objectReference: {fileID: 0}
     - target: {fileID: 2874638477609637314, guid: 59e85b5bbbd2d1b4ca98e56c7146692d, type: 3}
       propertyPath: m_IsTrigger
       value: 1
@@ -787,16 +799,28 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4921327481103145547, guid: 59e85b5bbbd2d1b4ca98e56c7146692d, type: 3}
       propertyPath: m_Interpolate
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4921327481103145547, guid: 59e85b5bbbd2d1b4ca98e56c7146692d, type: 3}
       propertyPath: m_CollisionDetection
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 6647979548690995398, guid: 59e85b5bbbd2d1b4ca98e56c7146692d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.6384287
+      objectReference: {fileID: 0}
+    - target: {fileID: 6647979548690995398, guid: 59e85b5bbbd2d1b4ca98e56c7146692d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.0017
+      objectReference: {fileID: 0}
     - target: {fileID: 7364495631257582443, guid: 59e85b5bbbd2d1b4ca98e56c7146692d, type: 3}
       propertyPath: _moveSpeed
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 7364495631257582443, guid: 59e85b5bbbd2d1b4ca98e56c7146692d, type: 3}
+      propertyPath: _pickableSettings
+      value: 
+      objectReference: {fileID: 11400000, guid: ae2e520e5efce0d4d840832299401502, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -853,6 +877,26 @@ PrefabInstance:
     - target: {fileID: 3143580481592644301, guid: 2c88c34513f634e49a700557910ee548, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3983394559048621687, guid: 2c88c34513f634e49a700557910ee548, type: 3}
+      propertyPath: _holdDamping
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3983394559048621687, guid: 2c88c34513f634e49a700557910ee548, type: 3}
+      propertyPath: _holdStrength
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 3983394559048621687, guid: 2c88c34513f634e49a700557910ee548, type: 3}
+      propertyPath: _pickableSettings
+      value: 
+      objectReference: {fileID: 11400000, guid: ae2e520e5efce0d4d840832299401502, type: 2}
+    - target: {fileID: 3983394559048621687, guid: 2c88c34513f634e49a700557910ee548, type: 3}
+      propertyPath: _maxHoldAcceleration
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 8141522692150026532, guid: 2c88c34513f634e49a700557910ee548, type: 3}
+      propertyPath: m_Interpolate
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8141522692150026532, guid: 2c88c34513f634e49a700557910ee548, type: 3}
       propertyPath: m_CollisionDetection

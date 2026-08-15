@@ -40,7 +40,13 @@ namespace Game.Player
 
             _rb.AddForce(Vector3.up * _jumpForce, ForceMode.Impulse);
         }
+        
+        public void Rotate(float yRotation)
+        {
+            Quaternion rotation = Quaternion.Euler(0f, yRotation, 0f);
 
+            _rb.MoveRotation(rotation);
+        }
     }
 }
 
