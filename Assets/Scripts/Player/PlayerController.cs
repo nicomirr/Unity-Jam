@@ -9,9 +9,6 @@ namespace Game.Player
 
     public class PlayerController : MonoBehaviour
     {
-        [Tooltip("Controla velocidad de la cámara")]
-        [Range(0, 0.5f)][SerializeField] private float _rotationSensitivity = 0.10f;
-
         [SerializeField] private PlayerPicker _playerPicker;
         
         private PlayerInputs _playerInputs;
@@ -19,8 +16,6 @@ namespace Game.Player
         private PlayerMover _playerMover;
 
         private bool _jumpRequested;
-
-        private float _targetYRotation;
 
         private void Awake()
         {
@@ -32,14 +27,13 @@ namespace Game.Player
         private void FixedUpdate()
         {
             HandleMovement();
-            HandlePlayerRotation();
             HandleJump();           
         }
 
         private void Update()
         {            
             HandleCameraMovement();
-            HandlePlayerRotationInput();
+
             HandleJumpInput();
             HandleGrab();
             HandleDrop();
@@ -48,18 +42,7 @@ namespace Game.Player
 
         private void HandleMovement()
         {
-            _playerMover.Move(_playerInputs.MoveDirection);
-        }
-
-        private void HandlePlayerRotation()
-        {
-            if (_playerInputs.LockCameraHeld) return;
-            _playerMover.Rotate(_targetYRotation);
-        }
-
-        private void HandlePlayerRotationInput()
-        {
-            _targetYRotation += _playerInputs.MouseDirection.x * _rotationSensitivity;
+            _playerMover.Move(_playerInputs.MoveDirection, _cameraController.Camera.transform);
         }
 
         private void HandleJump()
@@ -101,7 +84,7 @@ namespace Game.Player
         {
             if(_playerInputs.LockCameraHeld) return;
 
-            _cameraController.RotateCamera(_playerInputs.MouseDirection.y, _rotationSensitivity);
+            _cameraController.RotateCamera(_playerInputs.MouseDirection);
         }
     }
 }

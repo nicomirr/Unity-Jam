@@ -23,9 +23,18 @@ namespace Game.Player
             _rb = GetComponent<Rigidbody>();
         }
 
-        public void Move(Vector2 direction)
+        public void Move(Vector2 direction, Transform view)
         {
-            Vector3 dir = this.transform.right * direction.x + this.transform.forward * direction.y;
+            Vector3 forward = view.forward;
+            Vector3 right = view.right;
+
+            forward.y = 0f;
+            right.y = 0f;
+
+            forward.Normalize();
+            right.Normalize();
+
+            Vector3 dir = right * direction.x + forward * direction.y;
             dir = dir.normalized;
 
             _rb.linearVelocity = new Vector3(dir.x * _movementSpeed, _rb.linearVelocity.y, dir.z * _movementSpeed);
@@ -41,12 +50,6 @@ namespace Game.Player
             _rb.AddForce(Vector3.up * _jumpForce, ForceMode.Impulse);
         }
         
-        public void Rotate(float yRotation)
-        {
-            Quaternion rotation = Quaternion.Euler(0f, yRotation, 0f);
-
-            _rb.MoveRotation(rotation);
-        }
     }
 }
 
