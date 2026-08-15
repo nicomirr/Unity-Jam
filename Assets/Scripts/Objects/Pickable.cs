@@ -5,19 +5,30 @@ namespace Game.Objects
     public class Pickable : MonoBehaviour
     {
         [Header("Movement")]
+        [Tooltip("Que tan rápido/fuerte se mueve el objeto")]
         [SerializeField] private float _holdStrength = 35f;
+
+        [Tooltip("Disminuye/amortigua el efecto rebote causado por _holdStrength")]
         [SerializeField] private float _holdDamping = 10f;
+
+        [Tooltip("Limita la aceleración causada por _holdStrength")]
         [SerializeField] private float _maxHoldAcceleration = 50f;
 
         [Header("Rotation")]
+        [Tooltip("Que tan rápido/fuerte rota el objeto")]
         [SerializeField] private float _rotationStrength = 25f;
+
+        [Tooltip("Disminuye/amortigua el efecto rebote causado por _rotationStrength")]
         [SerializeField] private float _rotationDamping = 8f;
+
+        [Tooltip("Limita la aceleración causada por _rotationStrength")]
         [SerializeField] private float _maxAngularAcceleration = 30f;
 
         private Rigidbody _rb;
 
         private bool _isHeld;
 
+        private Transform _holdPoint;
         private Quaternion _targetRotation;
 
         private void Awake()
@@ -25,22 +36,20 @@ namespace Game.Objects
             _rb = GetComponent<Rigidbody>();
         }
 
-        public void UpdateHeldPhysics(Vector3 targetPosition)
+        private void FixedUpdate()
         {
             if (!_isHeld) return;
 
-            MoveToHoldPoint(targetPosition);
+            MoveToHoldPoint();
             RotateToTarget();
         }
 
-        private void MoveToHoldPoint(Vector3 targetPosition)
+        private void MoveToHoldPoint()
         {
-            Vector3 positionDifference =
-                targetPosition - _rb.position;
+            Vector3 positionDifference = _holdPoint.position - _rb.position;
 
-            Vector3 acceleration =
-                positionDifference * _holdStrength
-                -_rb.linearVelocity * _holdDamping;
+            Vector3 acceleration = positionDifference * _holdStrength
+                - _rb.linearVelocity * _holdDamping;
 
             acceleration = Vector3.ClampMagnitude(acceleration, _maxHoldAcceleration);
 
@@ -67,16 +76,21 @@ namespace Game.Objects
             _rb.AddTorque(angularAcceleration, ForceMode.Acceleration);
         }
 
-        public void Grab()
+        public void Grab(Transform holdPoint)
         {
+            _holdPoint = holdPoint;
             _isHeld = true;
+
             _rb.useGravity = false;
+
             _targetRotation = _rb.rotation;
         }
 
         public void Drop()
         {
             _isHeld = false;
+            _holdPoint = null;
+
             _rb.useGravity = true;
         }
 

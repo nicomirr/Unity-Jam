@@ -12,13 +12,6 @@ public class PlayerPicker : MonoBehaviour
 
     private Pickable _currentPickable;
 
-    private void FixedUpdate()
-    {
-        if (_currentPickable == null) return;
-
-        _currentPickable.UpdateHeldPhysics(_pickableHolder.position);
-    }
-
     public void TryGrabPickable()
     {
         if (_currentPickable != null) return;
@@ -27,7 +20,7 @@ public class PlayerPicker : MonoBehaviour
 
         if (nearestPickable == null) return;
 
-        nearestPickable.Grab();
+        nearestPickable.Grab(_pickableHolder);
         _currentPickable = nearestPickable;
     }
 
