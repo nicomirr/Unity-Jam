@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 8141522692150026532}
   - component: {fileID: 3983394559048621687}
   m_Layer: 0
-  m_Name: Pickable
+  m_Name: Pickable_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
